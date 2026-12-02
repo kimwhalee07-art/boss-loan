@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://boss-loan.pages.dev/sitemap.xml
+Sitemap: https://loan.bossmargin.kr/sitemap.xml

@@ -49,9 +49,9 @@ node -e "const c=require('./js/calculator.js');console.log(c.calculate({principa
 
 ## 내부 링크
 
-- 1호기 `boss-margin` — https://boss-margin.pages.dev/
-- 2호기 `alba-cost` — https://alba-cost.pages.dev/
-- 3호기 `boss-loan` — https://boss-loan.pages.dev/ (도메인 연결 후 `loan.bossmargin.kr`)
+- 1호기 `boss-margin` — https://bossmargin.kr/
+- 2호기 `alba-cost` — https://alba.bossmargin.kr/
+- 3호기 `boss-loan` — https://loan.bossmargin.kr/
 
 ## 배포
 
