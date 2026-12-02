@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>소상공인 대출 이자 계산기 | 정책자금·사업자대출 원리금 상환·거치기간·중도상환수수료</title>
+  <meta name="description" content="소상공인 정책자금·사업자 운영자금 대출의 월 상환액, 총 이자, 거치기간 종료 후 납입액, 중도상환수수료를 계산합니다. 원리금균등·원금균등·만기일시 비교와 월 순수익 기준 상환 안전도까지 한 번에 확인하세요.">
+  <meta name="keywords" content="소상공인 대출 이자 계산기, 정책자금 이자 계산, 거치기간 대출 계산기, 원리금균등 원금균등 차이, 중도상환수수료 계산, 사업자 대출 상환 계산기, 자영업자 대출 한도">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://boss-loan.pages.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="소상공인 대출 이자 계산기 | 월 상환액·총 이자·거치기간 한 번에">
+  <meta property="og:description" content="원금·금리·기간·거치기간·상환방식만 넣으면 월 납입액과 총 이자, 상환 안전도까지 계산합니다.">
+  <meta property="og:url" content="https://boss-loan.pages.dev/">
+  <meta property="og:locale" content="ko_KR">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B64DA'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/doc.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "소상공인 대출 이자 계산기",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "url": "https://boss-loan.pages.dev/",
+        "description": "원리금균등·원금균등·만기일시 상환 방식과 거치기간, 중도상환수수료를 반영해 사업자 대출의 월 상환액과 총 이자를 계산하는 무료 웹 계산기",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "원리금균등상환과 원금균등상환 중 어떤 게 유리한가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "총 이자는 원금균등이 적고, 초기 현금 부담은 원리금균등이 낮습니다. 매출이 안정적이라면 원금균등으로 이자를 줄이고, 개업 초기처럼 현금이 빠듯하면 원리금균등으로 월 납입액을 평평하게 만드는 편이 안전합니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "거치기간이 있으면 총 이자는 얼마나 늘어나나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "거치기간에는 원금이 줄지 않기 때문에 이자가 줄지 않습니다. 같은 기간·금리라면 거치기간만큼 상환 기간이 줄어 월 납입액이 커지고, 총 이자도 늘어납니다. 계산기에서 거치기간만 바꿔 비교하면 차이를 바로 확인할 수 있습니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "중도상환수수료는 어떻게 계산하나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "일반적으로 중도상환금액 × 수수료율 × 잔여일수 ÷ 대출기간일수로 계산합니다. 이 계산기는 월 단위로 근사해 잔여기간 비율을 적용하며, 실제 금액은 금융기관 약정에 따릅니다. 3년 이상 경과하면 면제되는 상품이 많습니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "정책자금 금리는 얼마인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "기관과 상품, 신청 시기, 신용도에 따라 다릅니다. 소상공인시장진흥공단·중소벤처기업진흥공단·지자체 이차보전 상품의 공고문에 표시된 금리를 이 계산기의 연 이자율에 넣으면 됩니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "계산 결과가 실제 은행 상환액과 조금 다른 이유는 무엇인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "일수 기준(월 단위·365일 기준), 반올림 시점, 상환일 지정 방식이 금융기관마다 다르기 때문입니다. 차이는 보통 수천 원 수준이며, 정확한 금액은 약정서와 은행 상환 스케줄로 확인해야 합니다." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">₩</div>
+        <div>
+          <h1 class="brand-title">소상공인 대출 이자 계산기</h1>
+          <p class="brand-subtitle">정책자금 · 원리금 · 거치기간 · 중도상환</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="header-link-pill" href="https://boss-margin.pages.dev/">순수익 계산기 ↗</a>
+        <a class="header-link-pill" href="https://alba-cost.pages.dev/">알바 인건비 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-main">
+    <div class="page-head">
+      <h2>월에 얼마씩 나가는지 먼저 확인하세요</h2>
+      <p>원금·금리·기간만 넣으면 월 납입액과 총 이자가 바로 나옵니다. 거치기간과 상환 방식을 바꿔 비교해 보세요.</p>
+    </div>
+
+    <div class="calc-grid">
+      <!-- 입력 -->
+      <section class="card" aria-label="대출 조건 입력">
+        <div class="field-group">
+          <p class="group-title">대출 조건</p>
+
+          <div class="field">
+            <label for="principal">대출 원금</label>
+            <div class="input-wrap">
+              <input id="principal" type="number" inputmode="numeric" min="0" step="100" value="5000" aria-describedby="principal-hint">
+              <span class="unit">만 원</span>
+            </div>
+            <span class="hint" id="principal-hint">예: 5,000만 원이면 5000</span>
+            <div class="chips" role="group" aria-label="원금 빠른 선택">
+              <button type="button" class="chip" data-principal="1000">1,000만</button>
+              <button type="button" class="chip" data-principal="3000">3,000만</button>
+              <button type="button" class="chip" data-principal="5000">5,000만</button>
+              <button type="button" class="chip" data-principal="10000">1억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rate">연 이자율</label>
+            <div class="input-wrap">
+              <input id="rate" type="number" inputmode="decimal" min="0" step="0.01" value="5">
+              <span class="unit">%</span>
+            </div>
+            <span class="hint">공고문·약정서의 연 금리를 넣으세요. 소수점 둘째 자리까지 입력할 수 있습니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="months">총 대출 기간</label>
+            <div class="input-wrap">
+              <input id="months" type="number" inputmode="numeric" min="1" step="1" value="60">
+              <span class="unit">개월</span>
+            </div>
+            <div class="chips" role="group" aria-label="기간 빠른 선택">
+              <button type="button" class="chip" data-months="36">3년</button>
+              <button type="button" class="chip" data-months="60">5년</button>
+              <button type="button" class="chip" data-months="84">7년</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="grace">거치 기간 (이자만 내는 기간)</label>
+            <div class="input-wrap">
+              <input id="grace" type="number" inputmode="numeric" min="0" step="1" value="0">
+              <span class="unit">개월</span>
+            </div>
+            <span class="hint">거치가 없으면 0. 거치가 끝나면 원금 상환이 시작됩니다.</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <p class="group-title">상환 방식</p>
+          <div class="method-list">
+            <label class="method-option">
+              <input type="radio" name="method" value="equal" checked>
+              <span><strong>원리금균등</strong><span>매달 같은 금액. 초기 부담이 가장 낮습니다.</span></span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="method" value="principal">
+              <span><strong>원금균등</strong><span>원금을 똑같이 나눠 상환. 총 이자가 가장 적습니다.</span></span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="method" value="bullet">
+              <span><strong>만기일시</strong><span>이자만 내다가 만기에 원금을 한 번에 갚습니다.</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <p class="group-title">선택 입력</p>
+
+          <div class="field">
+            <label for="profit">월 순수익 (상환 안전도 계산)</label>
+            <div class="input-wrap">
+              <input id="profit" type="number" inputmode="numeric" min="0" step="10" value="">
+              <span class="unit">만 원</span>
+            </div>
+            <span class="hint">매출이 아니라 세금·인건비를 뺀 순수익입니다. <a href="https://boss-margin.pages.dev/">순수익 계산기</a>에서 확인할 수 있습니다.</span>
+          </div>
+
+          <details class="toggle-detail">
+            <summary>중도상환수수료 계산</summary>
+            <div class="field" style="margin-top:10px">
+              <label for="prepay-month">중도상환 시점</label>
+              <div class="input-wrap">
+                <input id="prepay-month" type="number" inputmode="numeric" min="0" step="1" value="0">
+                <span class="unit">개월 차</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="prepay-rate">중도상환수수료율</label>
+              <div class="input-wrap">
+                <input id="prepay-rate" type="number" inputmode="decimal" min="0" step="0.01" value="1.2">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">약정서에 적힌 수수료율. 3년 경과 시 0원인 상품이 많습니다.</span>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="results" aria-label="계산 결과" aria-live="polite">
+        <div class="card">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="kpi-label">거치 중 월 이자</span>
+              <span class="kpi-value" id="r-grace">0<small>원</small></span>
+            </div>
+            <div class="kpi highlight">
+              <span class="kpi-label" id="r-first-label">월 납입액</span>
+              <span class="kpi-value" id="r-first">0<small>원</small></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">총 이자</span>
+              <span class="kpi-value" id="r-interest">0<small>원</small></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">총 상환액</span>
+              <span class="kpi-value" id="r-total">0<small>원</small></span>
+            </div>
+          </div>
+
+          <div class="safety" style="margin-top:14px">
+            <div class="safety-head">
+              <span class="safety-title">상환 안전도</span>
+              <span class="safety-ratio" id="safety-ratio">—</span>
+            </div>
+            <div class="safety-bar"><div class="safety-fill" id="safety-fill"></div></div>
+            <p class="safety-desc" id="safety-desc">월 순수익을 입력하면 상환 부담 비율을 계산합니다.</p>
+          </div>
+
+          <div class="prepay-card" id="prepay-card" hidden>
+            <p><strong>중도상환 참고</strong> · <span id="prepay-month-label">—</span> 시점에 갚으면</p>
+            <p id="prepay-line-1">—</p>
+            <p id="prepay-line-2">—</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="schedule-head">
+            <h3>회차별 상환 스케줄</h3>
+            <div style="display:flex; gap:6px">
+              <button type="button" class="btn btn-ghost btn-sm" id="csv-btn">CSV 저장</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="toggle-table" aria-expanded="true">접기</button>
+            </div>
+          </div>
+          <div class="schedule-wrap" id="schedule-wrap">
+            <table class="schedule">
+              <thead>
+                <tr>
+                  <th scope="col">회차</th>
+                  <th scope="col">월 납입액</th>
+                  <th scope="col">이자</th>
+                  <th scope="col">원금</th>
+                  <th scope="col">잔액</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-body"></tbody>
+            </table>
+          </div>
+          <p class="disclaimer">
+            ※ 실제 상환액은 금융기관의 일수 계산·반올림 방식에 따라 수천 원 수준 차이가 날 수 있습니다.
+            정확한 금액은 약정서와 은행 상환 스케줄을 확인하세요.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 실전 가이드 -->
+    <section class="guide-section" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">실전 가이드 — 대출 조건을 읽는 4가지 기준</h2>
+      <p class="guide-lead">금리만 보고 고르면 나중에 월 납입액에서 발목이 잡힙니다. 상환 구조를 먼저 이해하고 조건을 비교하세요.</p>
+      <div class="guide-body">
+        <h3>1. 원리금균등 vs 원금균등 vs 만기일시</h3>
+        <p>
+          같은 원금·금리·기간이라도 상환 방식에 따라 매달 나가는 돈과 총이자가 달라집니다. 5,000만 원을 연 5%로
+          5년간 빌렸을 때를 예로 들면 다음과 같습니다(계산기 결과 기준, 반올림 전).
+        </p>
+        <table class="doc-table">
+          <caption>5,000만 원 · 연 5% · 60개월 기준 비교 — 예시</caption>
+          <thead>
+            <tr><th>방식</th><th>첫 달 납입액</th><th>총 이자</th><th>특징</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>원리금균등</td><td>약 94만 원</td><td>약 661만 원</td><td>매달 같은 금액, 초기 부담이 가장 낮음</td></tr>
+            <tr><td>원금균등</td><td>약 104만 원</td><td>약 635만 원</td><td>초기 부담이 크지만 총이자가 적음</td></tr>
+            <tr><td>만기일시</td><td>약 21만 원</td><td>약 1,250만 원</td><td>월 부담은 최소, 만기에 원금 5,000만 원이 한 번에</td></tr>
+          </tbody>
+        </table>
+        <p>
+          만기일시는 월 납입액이 가장 낮아 매력적으로 보이지만, 만기에 원금을 한 번에 갚아야 합니다. 그 시점에
+          현금이 없으면 대환대출로 넘어가면서 금리를 다시 협상해야 합니다. 개업 초기 운영자금이라면 원리금균등으로
+          시작하고, 매출이 안정된 뒤 원금균등으로 갈아타는 방법도 있습니다.
+        </p>
+
+        <h3>2. 거치기간의 함정 — 끝나는 달에 납입액이 뜁니다</h3>
+        <p>
+          정책자금에는 "1년 거치 4년 상환" 같은 조건이 흔합니다. 거치기간에는 이자만 내다가, 끝나는 다음 달부터
+          원금 상환이 시작되면서 월 납입액이 크게 올라갑니다.
+        </p>
+        <p>
+          예를 들어 5,000만 원·연 5%·60개월에서 12개월을 거치하면, 거치 중에는 매달 이자 약 21만 원만 나가지만
+          상환 시작 후에는 약 115만 원이 됩니다. 4배 이상 늘어나는 셈입니다. 계산기의 '거치 중 월 이자'와
+          '월 납입액'을 나란히 보고, 상환이 시작되는 달의 현금흐름을 미리 계획해야 합니다.
+        </p>
+        <p>
+          거치기간을 길게 잡으면 당장은 편하지만, 총 상환 기간이 그대로라면 원금을 갚는 기간이 줄어 월 납입액이
+          더 커지고 총이자도 늘어납니다. 계산기에서 거치기간만 0개월과 12개월로 바꿔 총이자를 비교해 보세요.
+        </p>
+
+        <h3>3. 중도상환수수료를 내고 갈아타도 될까</h3>
+        <p>
+          중도상환수수료는 보통 <strong>상환금액 × 수수료율 × 잔여일수 ÷ 대출기간일수</strong>로 계산합니다.
+          대출 초반에 갚을수록 부담이 크고, 3년이 지나면 면제되는 상품이 많습니다.
+        </p>
+        <p>
+          대환대출로 갈아탈지 판단할 때는 두 숫자를 비교합니다. ① 지금 갚으면서 내는 수수료, ② 갈아탄 뒤
+          금리 차이로 아끼는 이자. 계산기의 '중도상환수수료 계산'에 시점과 수수료율을 넣으면, 남은 기간에
+          아끼는 이자와 수수료를 함께 보여줍니다. 아끼는 이자가 수수료보다 커야 갈아타는 것이 이득입니다.
+        </p>
+
+        <h3>4. 상환액은 고정비입니다 — 순수익에서 먼저 빼세요</h3>
+        <p>
+          대출 원리금은 매달 빠져나가는 고정비입니다. 매출에서 원가와 인건비를 빼고 남은 순수익으로 상환액을
+          감당할 수 있는지가 핵심입니다. 월 순수익 대비 상환액이 30%를 넘으면 작은 매출 하락에도 연체 위험이
+          커지고, 50%를 넘으면 사실상 다른 비용을 줄이는 것만으로는 버티기 어렵습니다.
+        </p>
+        <p>
+          계산기의 '상환 안전도'는 월 납입액을 월 순수익으로 나눈 비율입니다. 30% 이하면 안전, 30~50%는 주의,
+          50%를 넘으면 위험으로 표시합니다. 대출을 받기 전에 이 비율을 먼저 확인하고, 위험 구간이라면
+          원금을 줄이거나 기간을 늘려 월 납입액을 낮추는 쪽으로 조건을 조정하세요.
+        </p>
+
+        <div class="guide-cta">
+          <p>💡 대출 상환액을 반영한 진짜 순수익이 궁금하다면</p>
+          <a href="https://boss-margin.pages.dev/">사장님 순수익 계산기에 대출 원리금을 고정비로 넣어 계산하기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="guide-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>원리금균등상환과 원금균등상환 중 어떤 게 유리한가요?</summary>
+          <p>총 이자는 원금균등이 적고, 초기 현금 부담은 원리금균등이 낮습니다. 매출이 안정적이라면 원금균등으로 이자를 줄이고, 개업 초기처럼 현금이 빠듯하면 원리금균등으로 월 납입액을 평평하게 만드는 편이 안전합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>거치기간이 있으면 총 이자는 얼마나 늘어나나요?</summary>
+          <p>거치기간에는 원금이 줄지 않기 때문에 이자도 줄지 않습니다. 같은 총 기간·금리라면 거치기간만큼 원금 상환 기간이 짧아져 월 납입액이 커지고 총이자도 늘어납니다. 계산기에서 거치기간만 바꿔 비교하면 차이를 바로 볼 수 있습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>중도상환수수료는 어떻게 계산하나요?</summary>
+          <p>일반적으로 중도상환금액 × 수수료율 × 잔여일수 ÷ 대출기간일수입니다. 이 계산기는 월 단위로 근사해 잔여기간 비율을 적용하며, 실제 금액은 금융기관 약정에 따릅니다. 3년 이상 경과하면 면제되는 상품이 많습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>정책자금 금리는 얼마인가요?</summary>
+          <p>기관·상품·신청 시기·신용도에 따라 다릅니다. 소상공인시장진흥공단, 중소벤처기업진흥공단, 지자체 이차보전 상품의 공고문에 표시된 금리를 이 계산기의 연 이자율에 넣으면 됩니다. 이 사이트는 특정 상품의 금리를 안내하지 않습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>계산 결과가 실제 은행 상환액과 조금 다른 이유는 무엇인가요?</summary>
+          <p>일수 기준(월 단위·365일 기준), 반올림 시점, 상환일 지정 방식이 금융기관마다 다르기 때문입니다. 차이는 보통 수천 원 수준이며, 정확한 금액은 약정서와 은행 상환 스케줄로 확인해야 합니다.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="사이트 정보">
+        <a href="about.html">서비스 소개</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="privacy.html">개인정보처리방침</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="terms.html">이용약관</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="contact.html">문의하기</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://boss-margin.pages.dev/">사장님 순수익 계산기 ↗</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://alba-cost.pages.dev/">알바 실부담금 계산기 ↗</a>
+      </nav>
+      <p class="footer-disclaimer">
+        본 계산 결과는 입력한 조건에 따른 참고용 시뮬레이션이며, 실제 대출 금리·수수료·상환액은 금융기관 약정에 따릅니다.
+      </p>
+      <p class="footer-copy">© 2026 소상공인 대출 이자 계산기 · 개인 운영 · 문의 monolith.ops.kr@gmail.com</p>
+    </div>
+  </footer>
+
+  <script src="js/calculator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

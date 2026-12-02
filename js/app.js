@@ -1,0 +1,233 @@
+/**
+ * 소상공인 대출 이자 계산기 — UI 컨트롤러
+ */
+(function () {
+  'use strict';
+
+  var calc = window.LoanCalc;
+  if (!calc) return;
+
+  var STORAGE_KEY = 'boss_loan_state_v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var els = {
+    principal: $('principal'),
+    rate: $('rate'),
+    months: $('months'),
+    grace: $('grace'),
+    profit: $('profit'),
+    prepayMonth: $('prepay-month'),
+    prepayRate: $('prepay-rate'),
+    rGrace: $('r-grace'),
+    rFirst: $('r-first'),
+    rFirstLabel: $('r-first-label'),
+    rInterest: $('r-interest'),
+    rTotal: $('r-total'),
+    safetyRatio: $('safety-ratio'),
+    safetyFill: $('safety-fill'),
+    safetyDesc: $('safety-desc'),
+    prepayCard: $('prepay-card'),
+    prepayMonthLabel: $('prepay-month-label'),
+    prepayLine1: $('prepay-line-1'),
+    prepayLine2: $('prepay-line-2'),
+    scheduleBody: $('schedule-body'),
+    scheduleWrap: $('schedule-wrap'),
+    toggleTable: $('toggle-table'),
+    csvBtn: $('csv-btn')
+  };
+
+  var lastResult = null;
+
+  function won(value) {
+    return calc.formatNumber(value) + '<small>원</small>';
+  }
+
+  function readState() {
+    var methodEl = document.querySelector('input[name="method"]:checked');
+    return {
+      principal: calc.manwonToWon(els.principal.value),
+      annualRate: Number(els.rate.value) || 0,
+      months: Number(els.months.value) || 0,
+      graceMonths: Number(els.grace.value) || 0,
+      method: methodEl ? methodEl.value : 'equal',
+      monthlyProfit: calc.manwonToWon(els.profit.value),
+      prepayMonth: Number(els.prepayMonth.value) || 0,
+      prepayFeeRate: Number(els.prepayRate.value) || 0
+    };
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        principal: els.principal.value,
+        rate: els.rate.value,
+        months: els.months.value,
+        grace: els.grace.value,
+        method: state.method,
+        profit: els.profit.value,
+        prepayMonth: els.prepayMonth.value,
+        prepayRate: els.prepayRate.value
+      }));
+    } catch (e) { /* 저장소를 쓸 수 없는 환경은 무시 */ }
+  }
+
+  function loadState() {
+    var raw;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { return; }
+    if (!raw) return;
+    var s;
+    try { s = JSON.parse(raw); } catch (e) { return; }
+    if (s.principal != null) els.principal.value = s.principal;
+    if (s.rate != null) els.rate.value = s.rate;
+    if (s.months != null) els.months.value = s.months;
+    if (s.grace != null) els.grace.value = s.grace;
+    if (s.profit != null) els.profit.value = s.profit;
+    if (s.prepayMonth != null) els.prepayMonth.value = s.prepayMonth;
+    if (s.prepayRate != null) els.prepayRate.value = s.prepayRate;
+    if (s.method) {
+      var radio = document.querySelector('input[name="method"][value="' + s.method + '"]');
+      if (radio) radio.checked = true;
+    }
+  }
+
+  function applyProfitParam() {
+    var params = new URLSearchParams(window.location.search);
+    var profit = params.get('profit');
+    if (profit) {
+      var won = Number(profit);
+      if (isFinite(won) && won > 0) els.profit.value = Math.round(won / 10000);
+    }
+  }
+
+  function renderSchedule(res, prepayMonth) {
+    var rows = [];
+    res.schedule.forEach(function (row) {
+      var cls = '';
+      if (row.month <= res.graceMonths) cls = 'grace';
+      if (prepayMonth && row.month === prepayMonth) cls = 'prepay-row';
+      rows.push(
+        '<tr class="' + cls + '"><td>' + row.month + '회</td><td>' + calc.formatNumber(row.payment) +
+        '</td><td>' + calc.formatNumber(row.interest) + '</td><td>' + calc.formatNumber(row.principal) +
+        '</td><td>' + calc.formatNumber(row.balance) + '</td></tr>'
+      );
+    });
+    els.scheduleBody.innerHTML = rows.join('');
+  }
+
+  function renderSafety(res) {
+    if (!res.safety) {
+      els.safetyRatio.textContent = '—';
+      els.safetyFill.style.width = '0%';
+      els.safetyFill.style.background = 'var(--emerald)';
+      els.safetyDesc.textContent = '월 순수익을 입력하면 상환 부담 비율을 계산합니다.';
+      return;
+    }
+    var ratio = res.safety.ratio;
+    var pct = Math.min(100, Math.max(0, ratio));
+    els.safetyRatio.textContent = ratio.toFixed(0) + '%';
+    els.safetyRatio.style.color =
+      res.safety.status === 'safe' ? 'var(--emerald)' :
+      res.safety.status === 'caution' ? 'var(--amber)' : 'var(--red)';
+    els.safetyFill.style.width = pct + '%';
+    els.safetyFill.style.background =
+      res.safety.status === 'safe' ? 'var(--emerald)' :
+      res.safety.status === 'caution' ? 'var(--amber)' : 'var(--red)';
+
+    var msg = {
+      safe: '안전 구간입니다. 순수익의 30% 이내에서 상환하고 있습니다.',
+      caution: '주의 구간입니다. 매출이 10~20%만 줄어도 상환이 빠듯해질 수 있습니다.',
+      danger: '위험 구간입니다. 원금을 줄이거나 기간을 늘려 월 납입액을 낮추는 것을 검토하세요.'
+    };
+    els.safetyDesc.textContent = msg[res.safety.status];
+  }
+
+  function renderPrepay(res) {
+    if (!res.prepay) {
+      els.prepayCard.hidden = true;
+      return;
+    }
+    els.prepayCard.hidden = false;
+    els.prepayMonthLabel.textContent = res.prepay.month + '개월 차';
+    els.prepayLine1.innerHTML =
+      '남은 원금 <strong>' + calc.formatKRW(res.prepay.balance) + '</strong>, 수수료 <strong>' +
+      calc.formatKRW(res.prepay.fee) + '</strong>를 함께 갚게 됩니다.';
+    els.prepayLine2.innerHTML = res.prepay.netBenefit >= 0
+      ? '남은 기간에 아끼는 이자 ' + calc.formatKRW(res.prepay.savedInterest) + '에서 수수료를 빼면 <strong>' +
+        calc.formatKRW(res.prepay.netBenefit) + '</strong>만큼 이득입니다.'
+      : '아끼는 이자 ' + calc.formatKRW(res.prepay.savedInterest) + '보다 수수료가 커서, 지금 갚으면 <strong>' +
+        calc.formatKRW(-res.prepay.netBenefit) + '</strong> 손해입니다.';
+  }
+
+  function update() {
+    var state = readState();
+
+    if (!state.principal || !state.months || !state.annualRate) {
+      return;
+    }
+
+    var res = calc.calculate(state);
+    lastResult = res;
+
+    els.rGrace.innerHTML = res.graceMonths > 0 ? won(res.gracePayment) : '—';
+    els.rFirst.innerHTML = won(res.firstPayment);
+    els.rFirstLabel.textContent = res.graceMonths > 0 ? '상환 시작 후 월 납입액' : '월 납입액';
+    els.rInterest.innerHTML = won(res.totalInterest);
+    els.rTotal.innerHTML = won(res.totalPayment);
+
+    renderSafety(res);
+    renderPrepay(res);
+    renderSchedule(res, res.prepay ? res.prepay.month : 0);
+    saveState(state);
+  }
+
+  function bindChips() {
+    document.querySelectorAll('.chip[data-principal]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        els.principal.value = btn.getAttribute('data-principal');
+        update();
+      });
+    });
+    document.querySelectorAll('.chip[data-months]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        els.months.value = btn.getAttribute('data-months');
+        update();
+      });
+    });
+  }
+
+  function bindEvents() {
+    [els.principal, els.rate, els.months, els.grace, els.profit, els.prepayMonth, els.prepayRate].forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    document.querySelectorAll('input[name="method"]').forEach(function (el) {
+      el.addEventListener('change', update);
+    });
+
+    els.toggleTable.addEventListener('click', function () {
+      var expanded = els.toggleTable.getAttribute('aria-expanded') === 'true';
+      els.toggleTable.setAttribute('aria-expanded', String(!expanded));
+      els.toggleTable.textContent = expanded ? '펼치기' : '접기';
+      els.scheduleWrap.style.display = expanded ? 'none' : 'block';
+    });
+
+    els.csvBtn.addEventListener('click', function () {
+      if (!lastResult) return;
+      var blob = new Blob(['\ufeff' + calc.toCSV(lastResult)], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '대출상환스케줄_' + lastResult.principal + '원_' + lastResult.months + '개월.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  loadState();
+  applyProfitParam();
+  bindChips();
+  bindEvents();
+  update();
+})();
