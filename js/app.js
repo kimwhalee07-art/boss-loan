@@ -419,7 +419,7 @@
       var interest = txt('r-interest');
       var safety = txt('safety-ratio', '미입력');
       if (safety === '—' || safety === '-') safety = '미입력';
-      return '[소상공인 대출 이자 계산] 대출 ' + pStr + '(' + rate + '%·' + months + '개월) → 월 납입액 ' + first + ' · 총 이자 ' + interest + ' · 상환 안전비율 ' + safety + ' — 직접 계산해보기 👉 https://loan.bossmargin.kr';
+      return '[소상공인 대출 이자 계산] 대출 ' + pStr + '(' + rate + '%·' + months + '개월) → 월 납입액 ' + first + ' · 총 이자 ' + interest + ' · 상환 안전비율 ' + safety + '\n직접 계산해보기 👉 https://loan.bossmargin.kr/?utm_source=share&utm_medium=copy';
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShareCopy);
