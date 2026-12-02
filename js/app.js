@@ -338,3 +338,90 @@
     initNextCalc();
   }
 })();
+;(function () {
+  function fallbackCopy(text, onDone, onFail) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) onDone();
+      else onFail();
+    } catch (e) {
+      onFail();
+    }
+  }
+  function copyText(text, onDone, onFail) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(onDone, function () {
+        fallbackCopy(text, onDone, onFail);
+      });
+    } else {
+      fallbackCopy(text, onDone, onFail);
+    }
+  }
+  function bindCopyButton(siteName, buildSummary) {
+    var btn = document.getElementById('share-copy-btn');
+    if (!btn || btn.dataset.shareBound === '1') return;
+    btn.dataset.shareBound = '1';
+    var origText = btn.textContent;
+    var origBg = btn.style.background;
+    var origBorder = btn.style.borderColor;
+    var origColor = btn.style.color;
+    var resetTimer = null;
+    btn.addEventListener('click', function () {
+      var summary = buildSummary();
+      copyText(summary, function () {
+        if (resetTimer) clearTimeout(resetTimer);
+        btn.textContent = '복사됨 ✓';
+        btn.style.background = '#ecfdf5';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#065f46';
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'share_copy_click', { site: siteName });
+        }
+        resetTimer = setTimeout(function () {
+          btn.textContent = origText;
+          btn.style.background = origBg;
+          btn.style.borderColor = origBorder;
+          btn.style.color = origColor;
+        }, 2000);
+      }, function () {
+        if (resetTimer) clearTimeout(resetTimer);
+        btn.textContent = '복사 실패 — 길게 눌러 복사';
+        resetTimer = setTimeout(function () {
+          btn.textContent = origText;
+        }, 2500);
+      });
+    });
+  }
+
+  function txt(id, fb) {
+    var el = document.getElementById(id);
+    return el && el.textContent ? el.textContent.replace(/\s+/g, ' ').trim() : (fb || '-');
+  }
+  function val(id, fb) {
+    var el = document.getElementById(id);
+    return el && el.value ? String(el.value).trim() : (fb || '0');
+  }
+  function initShareCopy() {
+    bindCopyButton('boss-loan', function () {
+      var pNum = parseFloat(val('principal', '0').replace(/,/g, '')) || 0;
+      var pStr = pNum.toLocaleString('ko-KR') + '만 원';
+      var rate = val('rate', '0');
+      var months = val('months', '0');
+      var first = txt('r-first');
+      var interest = txt('r-interest');
+      var safety = txt('safety-ratio', '미입력');
+      if (safety === '—' || safety === '-') safety = '미입력';
+      return '[소상공인 대출 이자 계산] 대출 ' + pStr + '(' + rate + '%·' + months + '개월) → 월 납입액 ' + first + ' · 총 이자 ' + interest + ' · 상환 안전비율 ' + safety + ' — 직접 계산해보기 👉 https://loan.bossmargin.kr';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShareCopy);
+  else initShareCopy();
+})();
