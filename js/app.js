@@ -231,3 +231,50 @@
   bindEvents();
   update();
 })();
+
+;(function () {
+  function initFreeDiagMailto() {
+    var btn = document.getElementById('free-diag-cta-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = function (id, fb) {
+        var el = document.getElementById(id);
+        return el && el.textContent ? el.textContent.trim() : (fb || '-');
+      };
+      var val = function (id, fb) {
+        var el = document.getElementById(id);
+        return el && el.value ? el.value : (fb || '-');
+      };
+      var repayEl = document.querySelector('input[name="repayType"]:checked, .seg-btn.is-active, .repay-btn.active');
+      var repay = repayEl ? repayEl.textContent.trim() || repayEl.value : '상환방식';
+      var first = text('r-first');
+      var interest = text('r-interest');
+      var total = text('r-total');
+      var safety = text('safety-ratio');
+      var principal = val('principal', '');
+      var rate = val('rate', '');
+      var addr = ['monolith.ops.kr', 'gmail.com'].join('@');
+      var subject = '[무료 진단 요청] 사업자 대출 · 월 납입액 ' + first + ' (총이자 ' + interest + ')';
+      var body = [
+        '안녕하세요, 소상공인 대출 이자 계산기(loan.bossmargin.kr)에서 내 업종 맞춤 무료 진단을 신청합니다.',
+        '',
+        '■ 방금 계산한 대출 수치',
+        '- 대출원금/금리: ' + (principal ? principal + '만 원' : '-') + (rate ? ' / 연 ' + rate + '%' : ''),
+        '- 상환 방식: ' + repay,
+        '- 월 납입액: ' + first,
+        '- 총 이자: ' + interest,
+        '- 총 상환액: ' + total,
+        '- 상환 안전도: ' + safety,
+        '',
+        '■ 추가로 점검받고 싶은 고민(자유 작성):',
+        ''
+      ].join('\n');
+      window.location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFreeDiagMailto);
+  } else {
+    initFreeDiagMailto();
+  }
+})();
