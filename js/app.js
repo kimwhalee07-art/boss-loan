@@ -278,3 +278,63 @@
     initFreeDiagMailto();
   }
 })();
+
+;(function () {
+  function buildNextCalcCards() {
+    var box = document.getElementById('next-calc-cards');
+    if (!box) return;
+    var text = function (id) {
+      var el = document.getElementById(id);
+      return el && el.textContent ? el.textContent.trim() : '';
+    };
+    var safetyNum = parseFloat(text('safety-ratio').replace(/[^0-9.]/g, ''));
+    var highBurden = !isNaN(safetyNum) && safetyNum >= 10;
+
+    var cards = [
+      {
+        title: '상가 임대료·권리금 계산기',
+        desc: highBurden
+          ? '대출 상환 부담이 높습니다 — 월세 비율부터 점검해보세요'
+          : '대출 원리금과 월세·관리비 고정비 합계 함께 점검하기',
+        url: 'https://rent.bossmargin.kr/'
+      },
+      {
+        title: '사장님 부가가치세 계산기',
+        desc: '원리금 외에 반기·연간 부가세 납부액까지 빼야 진짜 현금흐름',
+        url: 'https://vat.bossmargin.kr/'
+      }
+    ];
+    box.innerHTML = '';
+    cards.forEach(function (c) {
+      var a = document.createElement('a');
+      a.href = c.url;
+      a.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;text-decoration:none;color:#0F172A;min-height:46px;';
+      var left = document.createElement('div');
+      var t = document.createElement('div');
+      t.textContent = c.title;
+      t.style.cssText = 'font-size:14px;font-weight:700;color:#1B64DA;';
+      var d = document.createElement('div');
+      d.textContent = c.desc;
+      d.style.cssText = 'font-size:12px;color:#475569;margin-top:2px;line-height:1.4;word-break:keep-all;';
+      var arr = document.createElement('span');
+      arr.textContent = '→';
+      arr.style.cssText = 'font-size:15px;font-weight:700;color:#1B64DA;flex-shrink:0;';
+      left.appendChild(t);
+      left.appendChild(d);
+      a.appendChild(left);
+      a.appendChild(arr);
+      box.appendChild(a);
+    });
+  }
+  function initNextCalc() {
+    buildNextCalcCards();
+    document.addEventListener('input', function () { setTimeout(buildNextCalcCards, 40); });
+    document.addEventListener('change', function () { setTimeout(buildNextCalcCards, 40); });
+    document.addEventListener('click', function () { setTimeout(buildNextCalcCards, 40); });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNextCalc);
+  } else {
+    initNextCalc();
+  }
+})();
