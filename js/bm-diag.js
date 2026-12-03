@@ -1,7 +1,7 @@
 /* 보스마진 30초 진단 폼 — boss-loan 설정 (빌드 스크립트 생성) */
 window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
   "site": "loan",
-  "cta": "이자 0.5%p 차이가 월 얼마인지 진단서에 담아 드립니다",
+  "cta": "대출 원리금 낼 매출을 더 지키려면, 가게 네이버 플레이스 새는 손님 3곳부터 막아보세요",
   "resultSelector": "#r-first",
   "form": {
     "action": "https://docs.google.com/forms/d/e/1FAIpQLScdqbYSMMpgTB72_ORxS-ekwHLUJt56Q4xSHqQv9nX99jEPqw/formResponse",
