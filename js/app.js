@@ -262,17 +262,17 @@
     cards.forEach(function (c) {
       var a = document.createElement('a');
       a.href = c.url;
-      a.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;text-decoration:none;color:#0F172A;min-height:46px;';
+      a.className = 'next-calc-card';
       var left = document.createElement('div');
       var t = document.createElement('div');
       t.textContent = c.title;
-      t.style.cssText = 'font-size:14px;font-weight:700;color:#1B64DA;';
+      t.className = 'nc-title';
       var d = document.createElement('div');
       d.textContent = c.desc;
-      d.style.cssText = 'font-size:12px;color:#475569;margin-top:2px;line-height:1.4;word-break:keep-all;';
+      d.className = 'nc-desc';
       var arr = document.createElement('span');
       arr.textContent = '→';
-      arr.style.cssText = 'font-size:15px;font-weight:700;color:#1B64DA;flex-shrink:0;';
+      arr.className = 'nc-arr';
       left.appendChild(t);
       left.appendChild(d);
       a.appendChild(left);
@@ -333,9 +333,9 @@
       copyText(summary, function () {
         if (resetTimer) clearTimeout(resetTimer);
         btn.textContent = '복사됨 ✓';
-        btn.style.background = '#ecfdf5';
-        btn.style.borderColor = '#10b981';
-        btn.style.color = '#065f46';
+        btn.style.background = '#EDF1EC';
+        btn.style.borderColor = '#16382C';
+        btn.style.color = '#0F2A20';
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'share_copy_click', { site: siteName });
         }
