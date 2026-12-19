@@ -246,14 +246,14 @@
 
     var cards = [
       {
-        title: '상가 임대료·권리금 계산기',
+        title: '임대료·손익 진단기',
         desc: highBurden
           ? '대출 상환 부담이 높습니다 — 월세 비율부터 점검해보세요'
           : '대출 원리금과 월세·관리비 고정비 합계 함께 점검하기',
         url: 'https://rent.bossmargin.kr/'
       },
       {
-        title: '사장님 부가가치세 계산기',
+        title: '부가세 진단기',
         desc: '원리금 외에 반기·연간 부가세 납부액까지 빼야 진짜 현금흐름',
         url: 'https://vat.bossmargin.kr/'
       }
